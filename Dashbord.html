@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flower Pot Management — Nature Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div>
+        <h1>Flower Pot Manager</h1>
+        <p class="tag">Nurture · Track · Thrive</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="Dashbord.html" class="nav-link">Dashboard</a>
+      <button id="openAdd" class="btn btn-primary">+ Add Pot</button>
+    </nav>
+  </header>
+
+
+  <!-- DASHBOARD (hidden from Home; accessible via nav) -->
+  <main id="dashboard" class="dashboard section" aria-labelledby="dashboardTitle">
+    <div class="container">
+      <div class="dashboard-header">
+        <h2 id="dashboardTitle">Your Pots</h2>
+        <div class="controls">
+          <input id="search" class="search" placeholder="Search by name or pot #" aria-label="Search pots" />
+          <select id="filterType" class="select" aria-label="Filter by type">
+            <option value="">All Types</option>
+            <option value="Indoor">Indoor</option>
+            <option value="Outdoor">Outdoor</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="empty" class="empty">No pots yet — click “Add Pot” to get started 🌱</div>
+    </div>
+    <button id="fab" class="fab" title="Add pot">＋</button>
+  </main>
+
+  <footer class="footer">
+    <small>© 2025 Flower Pot Manager · Nurture Responsibly</small>
+  </footer>
+
+  <!-- MODAL: Add / Edit -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" class="modal-close" aria-label="Close">✕</button>
+      <h3 id="modalTitle">Add Flower Pot</h3>
+      <form id="potForm" class="form">
+        <div class="form-row">
+          <label>Flower Name <input id="flowerName" required /></label>
+        </div>
+        <div class="form-row">
+          <label>Pot Number <input id="potNumber" required /></label>
+        </div>
+        <div class="form-row">
+          <label>Type
+            <select id="type" required>
+              <option value="">Select type</option>
+              <option>Indoor</option>
+              <option>Outdoor</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Water Every (days)
+            <input id="interval" type="number" min="1" value="3" required />
+          </label>
+          <label>Last Watered
+            <input id="lastWatered" type="date" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Sunlight
+            <select id="sunlight" required>
+              <option value="">Choose</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Notes
+            <textarea id="notes" rows="3" placeholder="Optional notes..."></textarea>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" id="cancel" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
